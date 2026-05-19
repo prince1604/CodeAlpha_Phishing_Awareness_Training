@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Awareness Training Module</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 0; background-color: #f4f7f6; }
+        .container { max-width: 800px; margin: 2rem auto; padding: 2rem; background: #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 8px; }
+        h1 { color: #2c3e50; text-align: center; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #2980b9; margin-top: 2rem; }
+        .slide { display: none; }
+        .slide.active { display: block; }
+        .controls { display: flex; justify-content: space-between; margin-top: 2rem; }
+        button { background-color: #3498db; color: white; border: none; padding: 10px 20px; font-size: 16px; border-radius: 5px; cursor: pointer; }
+        button:hover { background-color: #2980b9; }
+        button:disabled { background-color: #bdc3c7; cursor: not-allowed; }
+        .example-email { border: 1px solid #e74c3c; padding: 15px; background: #fdf2f2; border-radius: 5px; margin: 15px 0; }
+        .highlight { font-weight: bold; color: #c0392b; }
+        .quiz { background: #e8f8f5; padding: 15px; border-radius: 5px; border: 1px solid #1abc9c; margin-top: 15px; }
+        .quiz-result { font-weight: bold; margin-top: 10px; display: none; }
+        .correct { color: #27ae60; }
+        .incorrect { color: #c0392b; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Phishing Awareness Training</h1>
+    
+    <div id="slide1" class="slide active">
+        <h2>1. What is Phishing?</h2>
+        <p>Phishing is a type of cyberattack where attackers deceive people into revealing sensitive information or installing malware such as ransomware.</p>
+        <p>Attackers often pretend to be a trusted entity, like your bank, employer, or a popular service (e.g., Netflix, PayPal, Microsoft).</p>
+        <ul>
+            <li><strong>Spear Phishing:</strong> Targeted attacks aimed at specific individuals.</li>
+            <li><strong>Whaling:</strong> Highly targeted attacks aimed at senior executives (CEOs, CFOs).</li>
+            <li><strong>Smishing & Vishing:</strong> Phishing carried out via SMS text messages (Smishing) or Voice calls (Vishing).</li>
+        </ul>
+    </div>
+
+    <div id="slide2" class="slide">
+        <h2>2. Social Engineering Tactics</h2>
+        <p>Phishing works because it exploits human psychology. Attackers use "Social Engineering" to manipulate you into making a mistake.</p>
+        <ul>
+            <li><span class="highlight">Urgency & Fear:</span> "Your account will be suspended in 24 hours if you don't click here."</li>
+            <li><span class="highlight">Curiosity:</span> "Check out these pictures from the office party!"</li>
+            <li><span class="highlight">Greed:</span> "You have won a $500 Amazon Gift Card. Claim it now!"</li>
+            <li><span class="highlight">Authority:</span> "This is the CEO. I need you to buy 5 Apple gift cards immediately for a client."</li>
+        </ul>
+    </div>
+
+    <div id="slide3" class="slide">
+        <h2>3. How to Spot a Phishing Email</h2>
+        <p>Review the example below and notice the red flags:</p>
+        
+        <div class="example-email">
+            <p><strong>From:</strong> security@paypaI-support.com <br> <em>(Red flag: Check the domain! It says "paypaI" with a capital 'i', not an 'L')</em></p>
+            <p><strong>Subject:</strong> URGENT: Your Account Has Been Locked!</p>
+            <p>Dear Customer, <em>(Red flag: Generic greeting, doesn't use your name)</em></p>
+            <p>We detected unusual activity on your account. Please click the link below to verify your identity. If you do not act within 24 hours, your account will be permanently closed. <em>(Red flag: Urgency and threat)</em></p>
+            <p><a href="#" style="color: blue; text-decoration: underline;">Verify Your Account Now</a> <br> <em>(Red flag: Hovering over the link might reveal a strange URL like http://secure-login-1234.com/login)</em></p>
+            <p>Thank you, <br>The Support Team</p>
+        </div>
+    </div>
+
+    <div id="slide4" class="slide">
+        <h2>4. Best Practices to Protect Yourself</h2>
+        <ul>
+            <li><strong>Verify the Sender:</strong> Always check the actual email address, not just the display name.</li>
+            <li><strong>Think Before You Click:</strong> Hover your mouse over links to see the real destination URL before clicking.</li>
+            <li><strong>Don't Open Unexpected Attachments:</strong> Especially .zip, .exe, or Office documents (.doc, .xls) that ask you to enable macros.</li>
+            <li><strong>Use Multi-Factor Authentication (MFA):</strong> Even if they get your password, they won't have your second factor.</li>
+            <li><strong>Navigate Directly:</strong> If an email says your bank account has an issue, open your browser and type the bank's URL directly instead of clicking the link in the email.</li>
+            <li><strong>Report it:</strong> Use your organization's "Report Phishing" button.</li>
+        </ul>
+    </div>
+
+    <div id="slide5" class="slide">
+        <h2>5. Interactive Quiz</h2>
+        <p>Let's test your knowledge!</p>
+        
+        <div class="quiz">
+            <p><strong>Question:</strong> You receive an email from your "CEO" asking you to urgently wire money to a new vendor. The email address is <em>ceo.name@gmail.com</em> instead of the company email. What should you do?</p>
+            <form id="quizForm">
+                <input type="radio" name="q1" value="wrong1" id="q1a"> <label for="q1a">Reply and ask for the bank details to send the money.</label><br>
+                <input type="radio" name="q1" value="correct" id="q1b"> <label for="q1b">Verify the request by calling the CEO or messaging them on the internal company chat (e.g., Slack/Teams).</label><br>
+                <input type="radio" name="q1" value="wrong2" id="q1c"> <label for="q1c">Ignore the email address; it's probably just their personal phone.</label><br>
+                <button type="button" onclick="checkQuiz()" style="margin-top: 10px;">Submit Answer</button>
+            </form>
+            <div id="quizResult" class="quiz-result"></div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="prevBtn" onclick="changeSlide(-1)" disabled>Previous</button>
+        <button id="nextBtn" onclick="changeSlide(1)">Next</button>
+    </div>
+</div>
+
+<script>
+    let currentSlide = 1;
+    const totalSlides = 5;
+
+    function changeSlide(direction) {
+        document.getElementById(`slide${currentSlide}`).classList.remove('active');
+        currentSlide += direction;
+        document.getElementById(`slide${currentSlide}`).classList.add('active');
+
+        document.getElementById('prevBtn').disabled = currentSlide === 1;
+        document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+    }
+
+    function checkQuiz() {
+        const selected = document.querySelector('input[name="q1"]:checked');
+        const resultDiv = document.getElementById('quizResult');
+        resultDiv.style.display = 'block';
+        
+        if (!selected) {
+            resultDiv.textContent = "Please select an answer.";
+            resultDiv.className = "quiz-result incorrect";
+            return;
+        }
+        
+        if (selected.value === 'correct') {
+            resultDiv.innerHTML = "<strong>Correct!</strong> This is a common Whaling/CEO Fraud tactic. Always verify unusual requests out-of-band.";
+            resultDiv.className = "quiz-result correct";
+        } else {
+            resultDiv.innerHTML = "<strong>Incorrect.</strong> You should never wire money based solely on an email, especially from a non-company address.";
+            resultDiv.className = "quiz-result incorrect";
+        }
+    }
+</script>
+
+</body>
+</html>
